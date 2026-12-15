@@ -1,0 +1,556 @@
+C PROGRAMMING LAB - SELECTION SORT AND INSERTION SORT
+CODE ANALYSIS, DEBUGGING AND ALGORITHM OPTIMIZATION
+
+Both question papers test students' understanding of individual statements,
+loop execution, logical errors, array tracing and algorithm optimization.
+
+ASSESSMENT PATTERN (EACH PAPER)
+Section A: Analyze the Code - 10 marks
+Section B: Debug the Code - 12 marks
+Section C: Programming and Dry Run - 10 marks
+Section D: Logical Thinking and Optimization - 8 marks
+Total: 40 marks
+Duration: 75 minutes per paper
+
+No solutions or corrected answers are included.
+
+======================================================================
+QUESTION PAPER 1 - SELECTION SORT
+======================================================================
+
+C PROGRAMMING LAB - SELECTION SORT
+Code Analysis, Debugging and Algorithm Optimization
+
+Time: 75 Minutes
+Maximum Marks: 40
+Difficulty: Beginner to Advanced
+
+Concepts: Nested Loops, Array Indexing, Minimum Element Tracking,
+Swapping, Dry Runs, Debugging and Time Complexity.
+
+SECTION A - ANALYZE THE CODE (10 Marks)
+
+Study the following C program carefully.
+
+#include <stdio.h>
+
+int main() {
+    int a[] = {29, 10, 14, 37, 13};
+    int n = 5;
+    int i, j, minIndex, temp;
+
+    for (i = 0; i < n - 1; i++) {
+        minIndex = i;
+
+        for (j = i + 1; j < n; j++) {
+            if (a[j] < a[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        if (minIndex != i) {
+            temp = a[i];
+            a[i] = a[minIndex];
+            a[minIndex] = temp;
+        }
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+
+QUESTIONS
+
+1. Why is minIndex initialized to i at the beginning of every outer-loop
+   iteration? What could happen if it were initialized only once before the
+   outer loop? (2 Marks)
+
+2. Why does the inner loop begin at i + 1 rather than 0? What would happen
+   if it searched the entire array during every pass? (2 Marks)
+
+3. During the first pass, record the values of j, a[j] and minIndex after
+   every comparison. At which iteration is the final minimum identified?
+   (2 Marks)
+
+4. Why is the swapping operation performed after the inner loop finishes?
+   What would happen if the swapping statements were placed inside the
+   inner loop? (2 Marks)
+
+5. Why is minIndex != i checked before swapping? Does this condition
+   reduce the number of comparisons, swaps or both? (2 Marks)
+
+
+SECTION B - DEBUG THE CODE (12 Marks)
+
+For each challenge, do not execute the code initially. Predict its
+behaviour, identify the logical error and propose a correction.
+
+CHALLENGE 1: THE MINIMUM INDEX THAT NEVER RESETS (4 Marks)
+
+int a[] = {9, 4, 7, 2, 8};
+int n = 5;
+int minIndex = 0;
+int temp;
+
+for (int i = 0; i < n - 1; i++) {
+    for (int j = i + 1; j < n; j++) {
+        if (a[j] < a[minIndex]) {
+            minIndex = j;
+        }
+    }
+
+    temp = a[i];
+    a[i] = a[minIndex];
+    a[minIndex] = temp;
+}
+
+QUESTIONS
+
+1. Trace the value of minIndex and the array after each pass.
+2. Does the program sort the given array correctly?
+3. Why must the minimum-search position be reset at the beginning of
+   every pass?
+4. Identify the smallest change required to correct the program.
+
+
+CHALLENGE 2: COMPARING WITH THE WRONG ELEMENT (4 Marks)
+
+int a[] = {5, 2, 4, 1, 3};
+int n = 5;
+int temp, minIndex;
+
+for (int i = 0; i < n - 1; i++) {
+    minIndex = i;
+
+    for (int j = i + 1; j < n; j++) {
+        if (a[j] < a[i]) {
+            minIndex = j;
+        }
+    }
+
+    temp = a[i];
+    a[i] = a[minIndex];
+    a[minIndex] = temp;
+}
+
+QUESTIONS
+
+1. During the first pass, how many times does minIndex change?
+2. Which element is eventually swapped with a[0]?
+3. Why does comparing every element with a[i] fail to identify the true
+   minimum?
+4. Correct the comparison and explain the difference between the two
+   approaches.
+
+
+CHALLENGE 3: THE ELEMENT THAT IS NEVER EXAMINED (4 Marks)
+
+int a[] = {9, 8, 7, 6, 1};
+int n = 5;
+int minIndex, temp;
+
+for (int i = 0; i < n - 1; i++) {
+    minIndex = i;
+
+    for (int j = i + 1; j < n - 1; j++) {
+        if (a[j] < a[minIndex]) {
+            minIndex = j;
+        }
+    }
+
+    temp = a[i];
+    a[i] = a[minIndex];
+    a[minIndex] = temp;
+}
+
+QUESTIONS
+
+1. What is the largest index examined by the inner loop?
+2. Which element is never considered as a candidate for the minimum?
+3. Predict the final contents of the array.
+4. Correct the loop boundary and explain why the correction is necessary.
+
+
+SECTION C - PROGRAMMING AND DRY-RUN CHALLENGE (10 Marks)
+
+Develop a C program to sort an array in ascending order using Selection Sort.
+
+Your program must:
+
+1. Read the array size and elements from the user.
+2. Find the minimum element in the remaining unsorted portion during
+   each pass.
+3. Display the index of the selected minimum.
+4. Display the array after every pass.
+5. Count the total number of element comparisons.
+6. Count the total number of actual swaps.
+7. Avoid swapping an element with itself.
+
+DRY-RUN INPUT
+
+Input:
+18 6 11 3 15
+
+Before executing the program, prepare the following table.
+
+Pass | Minimum index | Array after pass
+-----|---------------|-----------------
+1    | ?             | ?
+2    | ?             | ?
+3    | ?             | ?
+4    | ?             | ?
+
+Run the program for these additional inputs:
+
+Test 1:  1 2 3 4 5
+Test 2:  5 4 3 2 1
+Test 3:  4 4 2 2 1
+Test 4:  -7 3 -2 9 0
+
+For every test case, report the number of comparisons and actual swaps.
+
+
+SECTION D - LOGICAL THINKING AND OPTIMIZATION (8 Marks)
+
+1. Selection Sort performs a complete search for the minimum element
+   during each pass. If an array is already sorted, can the algorithm
+   safely stop after the first pass merely because no swap was necessary?
+   Give a counterexample or a convincing explanation. (2 Marks)
+
+2. A student claims that Selection Sort always performs fewer operations
+   than Bubble Sort because it performs fewer swaps. Does the number of
+   swaps alone determine the efficiency of a sorting algorithm? Explain.
+   (2 Marks)
+
+3. Suppose an array contains 100 elements. Can you calculate the total
+   number of element comparisons performed by standard Selection Sort
+   without knowing the values stored in the array? Derive the calculation
+   using the loop structure. (2 Marks)
+
+4. Suppose the array contains duplicate elements. Explain how Selection
+   Sort can change the relative order of equal-valued elements. Can two
+   records with identical sorting keys exchange their original relative
+   order? (2 Marks)
+
+
+FINAL PROGRAMMING EXTENSION
+
+Modify your Selection Sort program so the user can choose whether to sort
+in ascending or descending order.
+
+The program must use the same sorting structure for both options.
+
+Explain which comparisons change and which parts of the algorithm remain
+unchanged.
+
+
+SUBMISSION INSTRUCTIONS
+
+Submit:
+1. Handwritten loop traces for Section A.
+2. Predicted behaviour and corrected code for Section B.
+3. A complete Selection Sort program with comparison and swap counters.
+4. Dry-run results and actual outputs.
+5. Explanations for the optimization questions.
+
+Important: A sorted output alone is not proof that an algorithm is correct.
+Students must demonstrate why each pass places the selected element in the
+correct position.
+
+
+======================================================================
+QUESTION PAPER 2 - INSERTION SORT
+======================================================================
+
+C PROGRAMMING LAB - INSERTION SORT
+Code Analysis, Debugging and Algorithm Optimization
+
+Time: 75 Minutes
+Maximum Marks: 40
+Difficulty: Beginner to Advanced
+
+Concepts: Nested Loops, Array Traversal, Element Shifting, Insertion
+Position, Index Boundaries, Debugging, Algorithm Stability and Optimization.
+
+SECTION A - ANALYZE THE CODE (10 Marks)
+
+Study the following C program carefully.
+
+#include <stdio.h>
+
+int main() {
+    int a[] = {8, 3, 5, 1, 6};
+    int n = 5;
+    int i, j, key;
+
+    for (i = 1; i < n; i++) {
+        key = a[i];
+        j = i - 1;
+
+        while (j >= 0 && a[j] > key) {
+            a[j + 1] = a[j];
+            j--;
+        }
+
+        a[j + 1] = key;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+
+QUESTIONS
+
+1. Why does the outer loop begin with i = 1 instead of i = 0? What
+   assumption is being made about the first element? (2 Marks)
+
+2. What is the purpose of storing a[i] in the variable key? What could
+   happen if we directly used a[i] throughout the shifting operation?
+   (2 Marks)
+
+3. Why is j initialized to i - 1? Explain what part of the array is
+   examined by the inner loop. (2 Marks)
+
+4. Explain the difference between a[j + 1] = a[j] and swapping a[j]
+   with a[j + 1]. Why is shifting suitable for Insertion Sort? (2 Marks)
+
+5. Why is key inserted at a[j + 1] instead of a[j]? What happens when j
+   becomes -1? Why is the order of conditions in the while statement
+   important? (2 Marks)
+
+
+SECTION B - DEBUG THE CODE (12 Marks)
+
+Each program contains a logical error. Students must identify the error,
+predict its consequences and suggest corrections.
+
+CHALLENGE 1: THE KEY THAT GETS OVERWRITTEN (4 Marks)
+
+int a[] = {7, 2, 5, 1, 4};
+int n = 5;
+
+for (int i = 1; i < n; i++) {
+    int j = i - 1;
+
+    while (j >= 0 && a[j] > a[i]) {
+        a[j + 1] = a[j];
+        j--;
+    }
+
+    a[j + 1] = a[i];
+}
+
+QUESTIONS
+
+1. Trace the array during the first outer-loop iteration.
+2. Which original array value is lost?
+3. Why is directly accessing a[i] unsafe when the algorithm is shifting
+   elements?
+4. Correct the program using a temporary variable and explain how it
+   prevents the problem.
+
+
+CHALLENGE 2: THE FIRST ELEMENT IS IGNORED (4 Marks)
+
+int a[] = {9, 4, 5, 2, 7};
+int n = 5;
+int key, j;
+
+for (int i = 1; i < n; i++) {
+    key = a[i];
+    j = i - 1;
+
+    while (j > 0 && a[j] > key) {
+        a[j + 1] = a[j];
+        j--;
+    }
+
+    a[j + 1] = key;
+}
+
+QUESTIONS
+
+1. During the first pass, what is the initial value of j?
+2. Does the while loop execute during the first pass? Explain.
+3. Predict the final array produced by the program.
+4. Identify and correct the loop condition. Explain why the corrected
+   boundary is necessary.
+
+
+CHALLENGE 3: INSERTING THE KEY AT THE WRONG INDEX (4 Marks)
+
+int a[] = {6, 2, 5, 3};
+int n = 4;
+int key, j;
+
+for (int i = 1; i < n; i++) {
+    key = a[i];
+    j = i - 1;
+
+    while (j >= 0 && a[j] > key) {
+        a[j + 1] = a[j];
+        j--;
+    }
+
+    a[j] = key;
+}
+
+QUESTIONS
+
+1. Trace the values of j during the first pass.
+2. What value does j have when the while loop terminates?
+3. Is a[j] a valid array position at that point? What could happen when
+   this statement executes?
+4. Correct the insertion position and explain why it works for both the
+   beginning and middle of the array.
+
+
+SECTION C - PROGRAMMING AND DRY-RUN CHALLENGE (10 Marks)
+
+Develop a C program to sort an array in ascending order using Insertion Sort.
+
+Your program must:
+
+1. Read the number of elements and the array values.
+2. Consider each element from the second position onward as a key.
+3. Compare the key against elements in the already sorted portion.
+4. Shift larger elements towards the right when necessary.
+5. Insert the key at its correct position.
+6. Display the array after every pass.
+7. Count the total number of comparisons between array elements and keys.
+8. Count the total number of element shifts.
+
+Do not count loop-boundary checks as element comparisons. Do not count the
+final placement of the key as an element shift.
+
+DRY-RUN INPUT
+
+Input:
+12 5 9 3 7
+
+Without executing the program, complete the following table.
+
+Pass | Key | Number of shifts | Array after pass
+-----|-----|------------------|-----------------
+1    | ?   | ?                | ?
+2    | ?   | ?                | ?
+3    | ?   | ?                | ?
+4    | ?   | ?                | ?
+
+After completing the dry run, execute the program and verify your results.
+
+ADDITIONAL TEST CASES
+
+Test 1:  2 4 6 8 10
+Test 2:  10 8 6 4 2
+Test 3:  3 1 2 4 5
+Test 4:  5 5 3 3 1
+Test 5:  -2 7 -5 0 4
+
+For every test case, display:
+- Sorted array.
+- Number of element comparisons.
+- Number of element shifts.
+- Number of passes.
+
+Compare the results for already sorted, nearly sorted and reverse-sorted
+inputs.
+
+
+SECTION D - LOGICAL THINKING AND OPTIMIZATION (8 Marks)
+
+1. When the array is already sorted, does Insertion Sort require shifting
+   any elements? Explain how the inner-loop condition affects the number
+   of operations performed. (2 Marks)
+
+2. Consider the condition a[j] > key. What happens if it is changed to
+   a[j] >= key? Would the array still be numerically sorted? Explain how
+   the change could affect the relative order of records with equal
+   sorting keys. (2 Marks)
+
+3. Suppose the array contains 100 elements, and each new key is smaller
+   than every element preceding it. How many shifts are required in total?
+   Derive the result from the number of shifts in successive passes.
+   (2 Marks)
+
+4. A student proposes using Binary Search to determine the insertion
+   position instead of comparing the key sequentially against preceding
+   elements. Would this reduce the number of comparisons? Would it also
+   eliminate the need to shift elements? Explain. (2 Marks)
+
+
+FINAL PROGRAMMING EXTENSION
+
+Modify the Insertion Sort program to sort student records in ascending
+order of marks.
+
+Each student record contains:
+- Student ID.
+- Student marks.
+
+Two or more students may have the same marks.
+
+The program must preserve the original order of students who have equal
+marks.
+
+QUESTIONS
+
+1. Which comparison should be used to preserve the order of equal-mark
+   records?
+2. Why is preserving the original order important?
+3. How would you test whether the sorting algorithm is stable?
+4. Can you sort the records without creating a second array?
+
+
+SUBMISSION INSTRUCTIONS
+
+Students must submit:
+
+1. Detailed dry runs for Section A.
+2. Identification of errors and corrected code for Section B.
+3. A complete Insertion Sort program.
+4. Comparison and shift counts for the given test cases.
+5. Explanations for the logical-thinking and optimization questions.
+
+Important: Students must understand the difference between shifting
+and swapping elements. They must also explain why the algorithm maintains
+a sorted portion of the array after every pass.
+
+
+======================================================================
+ADDITIONAL COMPARISON QUESTIONS FOR BOTH GROUPS
+======================================================================
+
+After completing their individual papers, students should answer this
+common exercise comparing Bubble Sort, Selection Sort and Insertion Sort.
+
+Consider the array:
+9 3 7 1 5
+
+Without executing any sorting program, answer the following for each of
+the three algorithms:
+
+1. Which elements are examined during the first pass? Explain.
+2. What is the array after the first pass? Predict the result.
+3. Which part of the array is guaranteed to be sorted after each pass?
+4. Does the algorithm require adjacent swaps? Explain.
+5. Can unnecessary operations be avoided for nearly sorted inputs?
+   Explain.
+
+FINAL CHALLENGE
+
+Each student must design:
+1. One test array on which Insertion Sort performs substantially fewer
+   element comparisons than Selection Sort.
+2. Another test array on which Insertion Sort performs many shifts.
+
+Justify both choices using a dry run.
+
+These questions test understanding of the different sorting mechanisms,
+rather than memorization of three similar-looking loop structures.
